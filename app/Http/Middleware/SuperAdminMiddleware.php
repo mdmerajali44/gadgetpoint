@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class SuperAdminMiddleware
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        $admin = auth('admin')->user();
+
+        if (!$admin) {
+            return redirect()->route('login');
+        }
+
+        if (strtolower(trim($admin->role)) !== 'super admin') {
+            abort(403, 'এই পেজে প্রবেশ করার অনুমতি আপনার নেই।');
+        }
+
+        return $next($request);
+    }
+}
