@@ -129,7 +129,7 @@
 <div class="invoice">
 
     <div class="header">
-        <h1>ElectroShop</h1>
+        <h1>GadgetPoint</h1>
         <p>Order Invoice</p>
     </div>
 

@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
+use App\Models\Category;
+use App\Models\OrderItem;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -100,7 +103,33 @@ class AdminManagementController extends Controller
 
     public function show(Admin $admin)
     {
-        return view('admin.admins.show', compact('admin'));
+        $profileStats = $this->profileStats($admin);
+
+        return view('admin.admins.show', compact('admin', 'profileStats'));
+    }
+
+    private function profileStats(Admin $admin): array
+    {
+        $ownedProductIds = Product::query()
+            ->where('admin_id', $admin->id)
+            ->pluck('id');
+
+        $orderedProductIds = OrderItem::query()
+            ->whereIn('product_id', $ownedProductIds)
+            ->whereNotNull('product_id')
+            ->distinct()
+            ->pluck('product_id');
+
+        return [
+            'products' => $ownedProductIds->diff($orderedProductIds)->count(),
+            'categories' => Category::query()
+                ->where('admin_id', $admin->id)
+                ->count(),
+            'orders' => OrderItem::query()
+                ->whereIn('product_id', $ownedProductIds)
+                ->distinct('order_id')
+                ->count('order_id'),
+        ];
     }
 
     public function edit(Admin $admin)

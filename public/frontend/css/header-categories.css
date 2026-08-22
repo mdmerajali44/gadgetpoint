@@ -1,0 +1,355 @@
+/* =========================================================
+   HEADER CATEGORY NAVIGATION — FINAL CLEAN CSS
+   ========================================================= */
+
+.header-category-nav {
+    position: fixed !important;
+    top: 76px !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: min(
+        var(--site-width, 1120px),
+        calc(100% - 32px)
+    ) !important;
+    max-width: var(--site-width, 1120px) !important;
+    min-height: 48px !important;
+
+    margin: 0 auto !important;
+    padding: 0 !important;
+
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    z-index: 99998 !important;
+
+    border: none !important;
+    outline: none !important;
+    background: #ffffff !important;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.05) !important;
+
+    /*
+     * এটি অবশ্যই none থাকবে।
+     * transform থাকলে Child Category-এর position ভুল হবে।
+     */
+    transform: none !important;
+}
+
+/* Header + Category bar-এর জন্য content নিচে থাকবে */
+body {
+    padding-top: 124px !important;
+}
+
+/* =========================================================
+   CATEGORY CONTAINER
+   ========================================================= */
+
+.header-category-container {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 48px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    visibility: visible !important;
+    overflow: visible !important;
+}
+
+/* =========================================================
+   CATEGORY VIEWPORT
+   ========================================================= */
+
+.header-category-viewport {
+    flex: 1 1 auto !important;
+
+    width: calc(100% - 76px) !important;
+    min-width: 0 !important;
+
+    display: block !important;
+
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    scroll-behavior: smooth !important;
+}
+
+.header-category-viewport::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* =========================================================
+   CATEGORY TRACK
+   ========================================================= */
+
+.header-category-track {
+    width: 100% !important;
+    min-width: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: stretch !important;
+
+    list-style: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* =========================================================
+   PARENT CATEGORY ITEM
+   Desktop-এ একসঙ্গে ৬টি
+   ========================================================= */
+
+.header-category-item {
+    position: relative !important;
+
+    flex: 0 0 16.666666% !important;
+    min-width: 0 !important;
+
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.header-category-link {
+    width: 100% !important;
+    min-height: 48px !important;
+
+    padding: 10px 8px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+
+    color: #172033 !important;
+    background: #ffffff !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+
+    text-align: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: hidden !important;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease !important;
+}
+
+.header-category-link span {
+    display: inline-block !important;
+
+    color: #172033 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.header-category-link i {
+    flex: 0 0 auto !important;
+
+    display: inline-block !important;
+
+    color: #64748b !important;
+    font-size: 9px !important;
+}
+
+/* Parent Category hover */
+.header-category-item:hover > .header-category-link,
+.header-category-item:focus-within > .header-category-link {
+    color: #2563eb !important;
+    background: #eff5ff !important;
+}
+
+.header-category-item:hover > .header-category-link span,
+.header-category-item:focus-within > .header-category-link span {
+    color: #2563eb !important;
+}
+
+/* =========================================================
+   LEFT/RIGHT ARROWS
+   ========================================================= */
+
+.header-category-arrow {
+    flex: 0 0 30px !important;
+
+    width: 30px !important;
+    height: 30px !important;
+
+    margin: 0 4px !important;
+    padding: 0 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    visibility: visible !important;
+
+    border: 1px solid #dbe3ef !important;
+    border-radius: 50% !important;
+
+    color: #2563eb !important;
+    background: #ffffff !important;
+
+    opacity: 1 !important;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        opacity 0.2s ease !important;
+}
+
+.header-category-arrow:hover:not(:disabled) {
+    color: #ffffff !important;
+    background: #2563eb !important;
+}
+
+.header-category-arrow:disabled {
+    cursor: default !important;
+    opacity: 0.35 !important;
+}
+
+/* =========================================================
+   CHILD CATEGORY DROPDOWN
+   ========================================================= */
+
+.header-category-submenu {
+    position: fixed !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    z-index: 100001 !important;
+
+    min-width: 200px !important;
+
+    margin: 0 !important;
+    padding: 8px !important;
+
+    /*
+     * সবসময় layout-এ থাকবে, কিন্তু দেখা যাবে না।
+     * এতে JavaScript সঠিক width হিসাব করতে পারবে।
+     */
+    display: block !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+
+    border: 1px solid #e3e9f2 !important;
+    border-radius: 0 0 12px 12px !important;
+
+    background: #ffffff !important;
+    box-shadow: 0 16px 35px rgba(15, 23, 42, 0.16) !important;
+
+    list-style: none !important;
+
+    transform: translateY(5px) !important;
+
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease !important;
+}
+
+/* শুধু hover/focus করলে Child Category দেখাবে */
+.header-category-item:hover > .header-category-submenu,
+.header-category-item:focus-within > .header-category-submenu {
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+
+.header-category-submenu li {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+.header-category-submenu a {
+    display: block !important;
+
+    padding: 10px 12px !important;
+
+    color: #334155 !important;
+    background: #ffffff !important;
+
+    font-size: 13px !important;
+    font-weight: 550 !important;
+
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    border-radius: 8px !important;
+}
+
+.header-category-submenu a:hover,
+.header-category-submenu a:focus {
+    color: #2563eb !important;
+    background: #eff5ff !important;
+}
+
+/* =========================================================
+   MOBILE
+   Mobile-এ একসঙ্গে ৩টি Category
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .header-category-nav {
+        top: 52px !important;
+
+        width: calc(100% - 20px) !important;
+        max-width: none !important;
+
+        min-height: 43px !important;
+    }
+
+    body {
+        padding-top: 95px !important;
+    }
+
+    .header-category-container {
+        min-height: 43px !important;
+    }
+
+    .header-category-viewport {
+        width: calc(100% - 64px) !important;
+    }
+
+    .header-category-item {
+        flex-basis: 33.333333% !important;
+    }
+
+    .header-category-link {
+        min-height: 43px !important;
+
+        padding: 8px 5px !important;
+
+        font-size: 11px !important;
+    }
+
+    .header-category-arrow {
+        flex-basis: 26px !important;
+
+        width: 26px !important;
+        height: 26px !important;
+
+        font-size: 11px !important;
+    }
+
+    .header-category-submenu {
+        min-width: 175px !important;
+    }
+}

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Shopping Cart - ElectroShop')
+@section('title', 'Shopping Cart - GadgetPoint')
 
 @section('content')
 
@@ -214,13 +214,13 @@
                     </strong>
                 </div>
 
-                <button
-                    type="button"
+                <a
+                    href="{{ route('checkout.index') }}"
                     class="cart-checkout-btn"
                 >
                     Proceed to Checkout
                     <i class="fa-solid fa-arrow-right"></i>
-                </button>
+                </a>
 
                 <form
                     action="{{ route('cart.clear') }}"

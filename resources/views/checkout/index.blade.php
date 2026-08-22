@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Checkout - ElectroShop')
+@section('title', 'Checkout - GadgetPoint')
 
 @section('content')
 

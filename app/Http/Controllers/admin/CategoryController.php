@@ -129,6 +129,8 @@ class CategoryController extends Controller
             }
 
             Category::create([
+                'admin_id' => auth('admin')->id(),
+
                 'parent_id' =>
                     $validated['parent_id'] ?? null,
 

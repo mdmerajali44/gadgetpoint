@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'ElectroShop - Home')
+@section('title', 'GadgetPoint - Home')
 
 @section(
     'meta_description',
-    'Discover featured electronics, popular categories and exclusive offers at ElectroShop.'
+    'Discover featured electronics, popular categories and exclusive offers at GadgetPoint.'
 )
 
 @section('content')
@@ -252,8 +252,9 @@
                 );
             @endphp
 
-            <article class="product-card">
+            <article class="product-card" style="display: flex; flex-direction: column; height: 100%; padding: 12px; box-sizing: border-box;">
 
+                {{-- Discount Badge --}}
                 @if($hasDiscount)
 
                     <span class="sale red">
@@ -268,6 +269,7 @@
 
                 @endif
 
+                {{-- Product Image --}}
                 <a
                     href="{{ route('products.show', $product->slug) }}"
                     class="product-img"
@@ -287,56 +289,55 @@
                     @endif
                 </a>
 
-                <div class="product-title-rating">
+                {{-- Category Name --}}
+                <span class="product-category-name" style="margin-bottom: 2px; text-align: center;">
+                    {{ $product->category->name ?? 'Uncategorized' }}
+                </span>
 
-                    <h3>
-                        <a href="{{ route(
-                            'products.show',
-                            $product->slug
-                        ) }}">
-                            {{ Str::limit($product->name, 30) }}
-                        </a>
-                    </h3>
+                {{-- Product Name --}}
+                <h3 style="margin: 6px 0; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center;">
+                    <a href="{{ route('products.show', $product->slug) }}" style="text-decoration: none; color: inherit;">
+                        {{ Str::limit($product->name, 30) }}
+                    </a>
+                </h3>
 
-                    <div
-                        class="rating"
-                        aria-label="{{ $averageRating }} out of 5 stars"
-                        title="{{ $averageRating }} out of 5 from {{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}"
-                    >
-                        @for($star = 1; $star <= 5; $star++)
+                {{-- Rating --}}
+                <div 
+                    style="display: flex; align-items: center; justify-content: flex-end; gap: 2px; font-size: 11px; color: #f59e0b; width: 100%; margin: 6px 0;"
+                    aria-label="{{ $averageRating }} out of 5 stars"
+                    title="{{ $averageRating }} out of 5 from {{ $reviewCount }} reviews"
+                >
+                    @for($star = 1; $star <= 5; $star++)
 
-                            @if($averageRating >= $star)
+                        @if($averageRating >= $star)
 
-                                <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
 
-                            @elseif($averageRating >= ($star - 0.5))
+                        @elseif($averageRating >= ($star - 0.5))
 
-                                <i class="fa-solid fa-star-half-stroke"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
 
-                            @else
+                        @else
 
-                                <i class="fa-regular fa-star"></i>
+                            <i class="fa-regular fa-star" style="color: #d1d5db;"></i>
 
-                            @endif
+                        @endif
 
-                        @endfor
+                    @endfor
 
-                        <span class="rating-count">
-                            ({{ $reviewCount }})
-                        </span>
-                    </div>
-
+                    <span style="color: #6b7280; font-size: 10px; margin-left: 2px;">({{ $reviewCount }})</span>
                 </div>
 
-                <div class="price">
+                {{-- Price --}}
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px;">
 
-                    <span>
+                    <span style="font-size: 15px; font-weight: 700; color: #2563eb;">
                         ৳{{ number_format($displayPrice, 2) }}
                     </span>
 
                     @if($hasDiscount)
 
-                        <del>
+                        <del style="font-size: 12px; color: #9ca3af;">
                             ৳{{ number_format(
                                 $product->regular_price,
                                 2
@@ -347,33 +348,38 @@
 
                 </div>
 
-                <div class="product-card-actions">
+                {{-- Action Buttons --}}
+                <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; box-sizing: border-box; padding-top: 8px;">
 
+                    {{-- Details Button --}}
                     <a
-                        href="{{ route(
-                            'products.show',
-                            $product->slug
-                        ) }}"
-                        class="details-btn"
+                        href="{{ route('products.show', $product->slug) }}"
+                        style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 10px; font-size: 11px; font-weight: 500; color: #2563eb; background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 50px; text-decoration: none; white-space: nowrap; height: 32px; box-sizing: border-box;"
                     >
-                        <i class="fa-regular fa-eye"></i>
+                        <i class="fa-regular fa-eye" style="font-size: 11px;"></i>
                         Details
                     </a>
 
-                    <button
-                        type="button"
-                        class="cart-btn"
-                        data-product-id="{{ $product->id }}"
-                        {{ $product->stock_quantity <= 0
-                            ? 'disabled'
-                            : '' }}
+                    {{-- Add To Cart Form --}}
+                    <form
+                        action="{{ route('cart.add', $product->id) }}"
+                        method="POST"
+                        style="flex: 1 1 auto; min-width: 0; margin: 0; display: flex;"
                     >
-                        <i class="fa-solid fa-cart-shopping"></i>
+                        @csrf
 
-                        {{ $product->stock_quantity > 0
-                            ? 'Add To Cart'
-                            : 'Out of Stock' }}
-                    </button>
+                        <input type="hidden" name="quantity" value="1">
+
+                        <button
+                            type="submit"
+                            style="width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 8px; font-size: 11px; font-weight: 600; color: #ffffff; background-color: #3b82f6; border: none; border-radius: 50px; cursor: pointer; white-space: nowrap; height: 32px; box-sizing: border-box;"
+                            data-product-id="{{ $product->id }}"
+                            {{ $product->stock_quantity <= 0 ? 'disabled' : '' }}
+                        >
+                            <i class="fa-solid fa-cart-shopping" style="font-size: 11px;"></i>
+                            {{ $product->stock_quantity > 0 ? 'Add To Cart' : 'Out of Stock' }}
+                        </button>
+                    </form>
 
                 </div>
 

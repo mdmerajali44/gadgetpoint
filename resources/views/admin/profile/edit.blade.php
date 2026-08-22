@@ -24,13 +24,13 @@
         @csrf
         @method('PUT')
 
-        <!-- Profile Image -->
+        {{-- Profile Image --}}
         <div class="profile-image">
 
             <img
                 src="{{ $admin->profile_image
                     ? asset('uploads/admin/' . $admin->profile_image)
-                    : 'https://i.imgur.com/QCNbOAo.png' }}"
+                    : asset('images/logo.jpg') }}"
                 id="preview"
                 alt="Admin Profile"
             >
@@ -39,7 +39,7 @@
                 type="file"
                 id="imageUpload"
                 name="profile_image"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
             >
 
             @error('profile_image')
@@ -50,7 +50,7 @@
 
         </div>
 
-        <!-- Full Name -->
+        {{-- Full Name --}}
         <div class="form-group">
             <label for="full_name">Full Name</label>
 
@@ -69,7 +69,7 @@
             @enderror
         </div>
 
-        <!-- Email -->
+        {{-- Email --}}
         <div class="form-group">
             <label for="email">Email</label>
 
@@ -88,7 +88,7 @@
             @enderror
         </div>
 
-        <!-- Phone -->
+        {{-- Phone --}}
         <div class="form-group">
             <label for="phone">Phone</label>
 
@@ -107,7 +107,7 @@
             @enderror
         </div>
 
-        <!-- Username -->
+        {{-- Username --}}
         <div class="form-group">
             <label for="username">Username</label>
 
@@ -126,8 +126,8 @@
             @enderror
         </div>
 
-        <!-- Gender -->
-        <div class="form-group">
+        {{-- Gender --}}
+        <div class="form-group profile-form-wide">
             <label>Gender</label>
 
             <div class="radio-group">
@@ -137,7 +137,10 @@
                         type="radio"
                         name="gender"
                         value="Male"
-                        {{ old('gender', $admin->gender) === 'Male' ? 'checked' : '' }}
+                        {{ old('gender', $admin->gender) === 'Male'
+                            ? 'checked'
+                            : '' }}
+                        required
                     >
                     Male
                 </label>
@@ -147,7 +150,9 @@
                         type="radio"
                         name="gender"
                         value="Female"
-                        {{ old('gender', $admin->gender) === 'Female' ? 'checked' : '' }}
+                        {{ old('gender', $admin->gender) === 'Female'
+                            ? 'checked'
+                            : '' }}
                     >
                     Female
                 </label>
@@ -157,7 +162,9 @@
                         type="radio"
                         name="gender"
                         value="Other"
-                        {{ old('gender', $admin->gender) === 'Other' ? 'checked' : '' }}
+                        {{ old('gender', $admin->gender) === 'Other'
+                            ? 'checked'
+                            : '' }}
                     >
                     Other
                 </label>
@@ -171,9 +178,11 @@
             @enderror
         </div>
 
-        <!-- Date of Birth -->
+        {{-- Date of Birth --}}
         <div class="form-group">
-            <label for="date_of_birth">Date of Birth</label>
+            <label for="date_of_birth">
+                Date of Birth
+            </label>
 
             <input
                 type="date"
@@ -192,8 +201,8 @@
             @enderror
         </div>
 
-        <!-- Address -->
-        <div class="form-group">
+        {{-- Address --}}
+        <div class="form-group profile-form-wide">
             <label for="address">Address</label>
 
             <textarea
@@ -208,76 +217,138 @@
             @enderror
         </div>
 
-        <!-- Role -->
+        {{-- Role --}}
         <div class="form-group">
             <label for="role">Role</label>
 
-            <select
-                id="role"
-                name="role"
-                required
-            >
-                <option
-                    value="Super Admin"
-                    {{ old('role', $admin->role) === 'Super Admin' ? 'selected' : '' }}
-                >
-                    Super Admin
-                </option>
+            @if(auth('admin')->user()->role === 'Super Admin')
 
-                <option
-                    value="Admin"
-                    {{ old('role', $admin->role) === 'Admin' ? 'selected' : '' }}
+                {{-- শুধু Super Admin Role edit করতে পারবে --}}
+                <select
+                    id="role"
+                    name="role"
+                    required
                 >
-                    Admin
-                </option>
+                    <option
+                        value="Super Admin"
+                        {{ old('role', $admin->role) === 'Super Admin'
+                            ? 'selected'
+                            : '' }}
+                    >
+                        Super Admin
+                    </option>
 
-                <option
-                    value="Manager"
-                    {{ old('role', $admin->role) === 'Manager' ? 'selected' : '' }}
+                    <option
+                        value="Admin"
+                        {{ old('role', $admin->role) === 'Admin'
+                            ? 'selected'
+                            : '' }}
+                    >
+                        Admin
+                    </option>
+
+                    <option
+                        value="Manager"
+                        {{ old('role', $admin->role) === 'Manager'
+                            ? 'selected'
+                            : '' }}
+                    >
+                        Manager
+                    </option>
+                </select>
+
+                @error('role')
+                    <small class="server-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+
+            @else
+
+                {{-- সাধারণ Admin/Manager Role শুধু দেখতে পারবে --}}
+                <input
+                    type="text"
+                    id="role"
+                    value="{{ $admin->role }}"
+                    readonly
+                    aria-readonly="true"
                 >
-                    Manager
-                </option>
-            </select>
 
-            @error('role')
-                <small class="server-error">
-                    {{ $message }}
+                <small
+                    style="
+                        display: block;
+                        margin-top: 6px;
+                        color: #64748b;
+                    "
+                >
+                    Only a Super Admin can change this role.
                 </small>
-            @enderror
+
+            @endif
         </div>
 
-        <!-- Status -->
+        {{-- Status --}}
         <div class="form-group">
             <label for="status">Status</label>
 
-            <select
-                id="status"
-                name="status"
-                required
-            >
-                <option
-                    value="Active"
-                    {{ old('status', $admin->status) === 'Active' ? 'selected' : '' }}
-                >
-                    Active
-                </option>
+            @if(auth('admin')->user()->role === 'Super Admin')
 
-                <option
-                    value="Inactive"
-                    {{ old('status', $admin->status) === 'Inactive' ? 'selected' : '' }}
+                {{-- শুধু Super Admin Status পরিবর্তন করতে পারবে --}}
+                <select
+                    id="status"
+                    name="status"
+                    required
                 >
-                    Inactive
-                </option>
-            </select>
+                    <option
+                        value="Active"
+                        {{ old('status', $admin->status) === 'Active'
+                            ? 'selected'
+                            : '' }}
+                    >
+                        Active
+                    </option>
 
-            @error('status')
-                <small class="server-error">
-                    {{ $message }}
+                    <option
+                        value="Inactive"
+                        {{ old('status', $admin->status) === 'Inactive'
+                            ? 'selected'
+                            : '' }}
+                    >
+                        Inactive
+                    </option>
+                </select>
+
+                @error('status')
+                    <small class="server-error">
+                        {{ $message }}
+                    </small>
+                @enderror
+
+            @else
+
+                {{-- Admin ও Manager শুধু Status দেখতে পারবে --}}
+                <input
+                    type="text"
+                    id="status"
+                    value="{{ $admin->status }}"
+                    readonly
+                    aria-readonly="true"
+                >
+
+                <small
+                    style="
+                        display: block;
+                        margin-top: 6px;
+                        color: #64748b;
+                    "
+                >
+                    Only a Super Admin can change this status.
                 </small>
-            @enderror
+
+            @endif
         </div>
 
-        <!-- Buttons -->
+        {{-- Buttons --}}
         <div class="buttons">
 
             <button
@@ -304,19 +375,23 @@
 
 @push('scripts')
 <script>
+document.addEventListener('DOMContentLoaded', function () {
     const imageUpload = document.getElementById('imageUpload');
     const preview = document.getElementById('preview');
 
-    if (imageUpload && preview) {
-        imageUpload.addEventListener('change', function (event) {
-            const selectedFile = event.target.files[0];
-
-            if (!selectedFile) {
-                return;
-            }
-
-            preview.src = URL.createObjectURL(selectedFile);
-        });
+    if (!imageUpload || !preview) {
+        return;
     }
+
+    imageUpload.addEventListener('change', function (event) {
+        const selectedFile = event.target.files[0];
+
+        if (!selectedFile) {
+            return;
+        }
+
+        preview.src = URL.createObjectURL(selectedFile);
+    });
+});
 </script>
 @endpush

@@ -33,16 +33,6 @@
                 </a>
             </div>
 
-            <div class="language-dropdown">
-                <i class="fa-solid fa-globe"></i>
-
-                <select aria-label="Select language">
-                    <option value="en">English</option>
-                    <option value="bn">Bengali</option>
-                </select>
-
-                <i class="fa-solid fa-chevron-down arrow"></i>
-            </div>
         </div>
 
         <div class="footer-col">
@@ -88,12 +78,12 @@
 
                 <li>
                     <i class="fa-solid fa-phone"></i>
-                    +880 1XXX-XXXXXX
+                    +8801350-143669
                 </li>
 
                 <li>
                     <i class="fa-solid fa-envelope"></i>
-                    support@electroshop.com
+                     gadgetpoint441@gmail.com
                 </li>
             </ul>
         </div>
@@ -102,7 +92,7 @@
 
     <div class="footer-bottom">
         <p>
-            &copy; {{ date('Y') }} ElectroShop. All rights reserved.
+            &copy; {{ date('Y') }} GadgetPoint. All rights reserved.
         </p>
     </div>
 </footer>

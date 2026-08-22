@@ -139,6 +139,27 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.mobile-spec-group {
+    padding: 18px 0;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.mobile-spec-group:first-child {
+    padding-top: 0;
+}
+
+.mobile-spec-group:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.mobile-spec-group h4 {
+    margin: 0 0 14px;
+    color: #0b3765;
+    font-size: 14px;
+    font-weight: 700;
+}
+
 .required {
     color: #e53935;
 }

@@ -155,11 +155,24 @@ document.addEventListener('DOMContentLoaded', function () {
         'closeLoginModal'
     );
 
-    const loginModalOk = document.getElementById(
-        'loginModalOk'
-    );
-
     const loginModal = document.getElementById('loginModal');
+    const authTabs = loginModal?.querySelectorAll('[data-auth-tab]') || [];
+    const authPanels = loginModal?.querySelectorAll('[data-auth-panel]') || [];
+
+    function selectAuthPanel(panelName) {
+        authTabs.forEach((tab) => {
+            const isActive = tab.dataset.authTab === panelName;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', String(isActive));
+        });
+
+        authPanels.forEach((panel) => {
+            panel.classList.toggle(
+                'active',
+                panel.dataset.authPanel === panelName
+            );
+        });
+    }
 
     function showLoginModal() {
         if (!loginModal) {
@@ -171,7 +184,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
         document.body.classList.add('modal-open');
 
-        closeLoginModal?.focus();
+        const defaultPanel = loginModal.dataset.defaultPanel || 'login';
+        selectAuthPanel(defaultPanel);
+        loginModal.querySelector('.auth-form.active input')?.focus();
     }
 
     function hideLoginModal() {
@@ -197,10 +212,32 @@ document.addEventListener('DOMContentLoaded', function () {
         hideLoginModal
     );
 
-    loginModalOk?.addEventListener(
-        'click',
-        hideLoginModal
-    );
+    authTabs.forEach((tab) => {
+        tab.addEventListener('click', function () {
+            selectAuthPanel(tab.dataset.authTab);
+        });
+    });
+
+    loginModal?.querySelectorAll('[data-auth-switch]').forEach((button) => {
+        button.addEventListener('click', function () {
+            selectAuthPanel(button.dataset.authSwitch);
+        });
+    });
+
+    loginModal?.querySelectorAll('.toggle-password').forEach((button) => {
+        button.addEventListener('click', function () {
+            const input = button.parentElement?.querySelector('input');
+            const icon = button.querySelector('i');
+
+            if (!input) return;
+
+            const showPassword = input.type === 'password';
+            input.type = showPassword ? 'text' : 'password';
+            icon?.classList.toggle('fa-eye', !showPassword);
+            icon?.classList.toggle('fa-eye-slash', showPassword);
+            button.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+        });
+    });
 
     loginModal?.addEventListener('click', function (event) {
         if (event.target === loginModal) {
@@ -215,6 +252,80 @@ document.addEventListener('DOMContentLoaded', function () {
         ) {
             hideLoginModal();
         }
+    });
+
+    if (loginModal?.dataset.autoOpen === 'true') {
+        showLoginModal();
+    } else {
+        selectAuthPanel(loginModal?.dataset.defaultPanel || 'login');
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Add To Cart Without Page Reload
+    |--------------------------------------------------------------------------
+    */
+
+    const addToCartForms = document.querySelectorAll(
+        'form[action*="/cart/add/"]'
+    );
+
+    function showCartToast(message, type = 'success') {
+        document.querySelector('.cart-ajax-toast')?.remove();
+
+        const toast = document.createElement('div');
+        toast.className = `cart-ajax-toast ${type}`;
+        toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i><span></span>`;
+        toast.querySelector('span').textContent = message;
+        document.body.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.add('show'));
+        window.setTimeout(() => {
+            toast.classList.remove('show');
+            window.setTimeout(() => toast.remove(), 250);
+        }, 2200);
+    }
+
+    addToCartForms.forEach((form) => {
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const submitButton = form.querySelector('[type="submit"]');
+            if (!submitButton || submitButton.disabled || form.dataset.submitting === 'true') return;
+
+            form.dataset.submitting = 'true';
+            submitButton.classList.add('is-loading');
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                        Accept: 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'Could not add this product to cart.');
+                }
+
+                const cartBadge = document.querySelector('.cart-count');
+                if (cartBadge) {
+                    cartBadge.textContent = result.cart_count;
+                    cartBadge.hidden = false;
+                }
+
+                showCartToast(result.message || 'Product added to cart successfully.');
+            } catch (error) {
+                showCartToast(error.message, 'error');
+            } finally {
+                form.dataset.submitting = 'false';
+                submitButton.classList.remove('is-loading');
+            }
+        });
     });
 
     /*
@@ -339,98 +450,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Cart Count
-    |--------------------------------------------------------------------------
-    */
-
-    const cartCount = document.querySelector(
-        '.cart-count'
-    );
-
-    function getCartCount() {
-        const value = Number(
-            localStorage.getItem('cartCount') || 0
-        );
-
-        return Number.isFinite(value) && value >= 0
-            ? value
-            : 0;
-    }
-
-    function updateCartCount(count) {
-        localStorage.setItem(
-            'cartCount',
-            String(count)
-        );
-
-        if (!cartCount) {
-            return;
-        }
-
-        cartCount.textContent = count;
-
-        cartCount.animate(
-            [
-                {
-                    transform: 'scale(0.7)',
-                },
-                {
-                    transform: 'scale(1.3)',
-                },
-                {
-                    transform: 'scale(1)',
-                },
-            ],
-            {
-                duration: 300,
-            }
-        );
-    }
-
-    if (cartCount) {
-        cartCount.textContent = getCartCount();
-    }
-
-    /*
-    |--------------------------------------------------------------------------
-    | Add To Cart
-    |--------------------------------------------------------------------------
-    | .cart-btn = Home and Shop product cards
-    | .pd-cart-btn = Product details page
-    */
-
-    const addToCartButtons = document.querySelectorAll(
-        '.cart-btn, .pd-cart-btn'
-    );
-
-    addToCartButtons.forEach((button) => {
-        button.addEventListener('click', function () {
-            if (this.disabled) {
-                return;
-            }
-
-            const productId =
-                this.dataset.productId || null;
-
-            const currentCount = getCartCount();
-            const newCount = currentCount + 1;
-
-            updateCartCount(newCount);
-
-            showToast(
-                'Product added to cart.',
-                'success'
-            );
-
-            console.log(
-                'Added product ID:',
-                productId
-            );
-        });
-    });
-
-    /*
-    |--------------------------------------------------------------------------
     | Toast Message
     |--------------------------------------------------------------------------
     */
@@ -466,39 +485,4 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 300);
         }, 2200);
     }
-});
-
-
-
-const addToCartButtons = document.querySelectorAll(
-    '.cart-btn, .pd-cart-btn'
-);
-
-addToCartButtons.forEach((button) => {
-    button.addEventListener('click', function () {
-        if (this.disabled) {
-            return;
-        }
-
-        const productId = this.dataset.productId;
-
-        const currentCount = Number(
-            localStorage.getItem('cartCount') || 0
-        );
-
-        const newCount = currentCount + 1;
-
-        localStorage.setItem(
-            'cartCount',
-            String(newCount)
-        );
-
-        if (cartCount) {
-            cartCount.textContent = newCount;
-        }
-
-        showToast('Product added to cart.');
-
-        console.log('Added product ID:', productId);
-    });
 });

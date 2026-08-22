@@ -30,6 +30,12 @@ class CartController extends Controller
     public function add(Request $request, Product $product)
     {
         if ($product->status !== 'published') {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'This product is not available.',
+                ], 422);
+            }
+
             return back()->with(
                 'cart_error',
                 'This product is not available.'
@@ -37,6 +43,12 @@ class CartController extends Controller
         }
 
         if ($product->stock_quantity <= 0) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'This product is out of stock.',
+                ], 422);
+            }
+
             return back()->with(
                 'cart_error',
                 'This product is out of stock.'
@@ -84,6 +96,15 @@ class CartController extends Controller
         }
 
         session()->put('cart', $cart);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Product added to cart successfully.',
+                'cart_count' => collect($cart)
+                    ->filter(fn ($item) => is_array($item) && isset($item['product_id']))
+                    ->count(),
+            ]);
+        }
 
         return back()->with(
             'cart_success',

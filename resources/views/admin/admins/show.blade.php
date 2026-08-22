@@ -115,6 +115,25 @@
 
 </section>
 
+<div class="profile-stats admin-activity-stats">
+    <div class="box">
+        <h1>{{ number_format($profileStats['products']) }}</h1>
+        <p>Products</p>
+        <small>Not ordered yet</small>
+    </div>
+
+    <div class="box">
+        <h1>{{ number_format($profileStats['categories']) }}</h1>
+        <p>Categories</p>
+    </div>
+
+    <div class="box">
+        <h1>{{ number_format($profileStats['orders']) }}</h1>
+        <p>Orders</p>
+        <small>Orders containing this admin's products</small>
+    </div>
+</div>
+
 <div class="profile-buttons">
 
     <a href="{{ route('admin.admins.edit', $admin) }}">

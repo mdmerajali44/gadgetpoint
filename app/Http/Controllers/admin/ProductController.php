@@ -116,7 +116,7 @@ class ProductController extends Controller
             $status = $this->resolveStatus($validated);
             $publishedAt = $this->resolvePublishedAt($validated, $status);
 
-            Product::create($this->productData(
+            $productData = $this->productData(
                 $validated,
                 $request,
                 $slug,
@@ -125,7 +125,11 @@ class ProductController extends Controller
                 $manualPath,
                 $status,
                 $publishedAt
-            ));
+            );
+
+            $productData['admin_id'] = auth('admin')->id();
+
+            Product::create($productData);
         } catch (\Throwable $exception) {
             $this->deletePublicImage($imagePath);
 
@@ -348,6 +352,8 @@ class ProductController extends Controller
             'charging_time' => ['nullable', 'string', 'max:255'],
             'bluetooth_version' => ['nullable', 'string', 'max:255'],
             'power_source' => ['nullable', 'string', 'max:255'],
+            'mobile_specifications' => ['nullable', 'array'],
+            'mobile_specifications.*' => ['nullable', 'string', 'max:1000'],
             'additional_specifications' => ['nullable', 'string'],
             'video_link' => ['nullable', 'url', 'max:1000'],
             'user_manual' => ['nullable', 'file', 'mimes:pdf', 'max:10240'],
@@ -404,6 +410,10 @@ class ProductController extends Controller
             'charging_time' => $validated['charging_time'] ?? null,
             'bluetooth_version' => $validated['bluetooth_version'] ?? null,
             'power_source' => $validated['power_source'] ?? null,
+            'mobile_specifications' => array_filter(
+                $validated['mobile_specifications'] ?? [],
+                static fn ($value) => $value !== null && $value !== ''
+            ) ?: null,
             'additional_specifications' => $validated['additional_specifications'] ?? null,
             'video_link' => $validated['video_link'] ?? null,
             'user_manual' => $manualPath,
@@ -597,5 +607,3 @@ class ProductController extends Controller
 
 
 }
-
-

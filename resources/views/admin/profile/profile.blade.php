@@ -12,21 +12,21 @@
 
             <img
             src="{{ auth('admin')->user()->profile_image
-                ? asset('uploads/admin/' . auth('admin')->user()->profile_image)
+                ? asset('uploads/admin/' . $admin->profile_image)
                 : 'https://i.imgur.com/QCNbOAo.png' }}"
             alt="Admin Profile"
         >
 
             <h2>
-                {{ auth('admin')->user()->full_name }}
+                {{ $admin->full_name }}
             </h2>
 
             <p>
-                {{ auth('admin')->user()->role }}
+                {{ $admin->role }}
             </p>
 
             <span class="status">
-                {{ auth('admin')->user()->status }}
+                {{ $admin->status }}
             </span>
 
         </div>
@@ -104,23 +104,20 @@
     <div class="profile-stats">
 
         <div class="box">
-            <h1>150</h1>
+            <h1>{{ number_format($profileStats['products']) }}</h1>
             <p>Products</p>
+            <small>Not ordered yet</small>
         </div>
 
         <div class="box">
-            <h1>12</h1>
+            <h1>{{ number_format($profileStats['categories']) }}</h1>
             <p>Categories</p>
         </div>
 
         <div class="box">
-            <h1>1245</h1>
+            <h1>{{ number_format($profileStats['orders']) }}</h1>
             <p>Orders</p>
-        </div>
-
-        <div class="box">
-            <h1>$25K</h1>
-            <p>Revenue</p>
+            <small>Orders containing your products</small>
         </div>
 
     </div>

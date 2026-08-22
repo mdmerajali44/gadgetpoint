@@ -13,6 +13,7 @@ class Category extends Model
     use HasFactory;
 
     protected $fillable = [
+        'admin_id',
         'parent_id',
         'name',
         'slug',
@@ -39,6 +40,11 @@ class Category extends Model
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'parent_id');
+    }
+
+    public function admin(): BelongsTo
+    {
+        return $this->belongsTo(Admin::class);
     }
 
     /*

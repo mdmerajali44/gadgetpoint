@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\CustomerAuthController;
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminManagementController;
@@ -31,6 +32,17 @@ use App\Http\Controllers\Frontend\CheckoutController;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
+Route::middleware('guest')->group(function () {
+    Route::post('/customer/login', [CustomerAuthController::class, 'login'])
+        ->name('customer.login');
+    Route::post('/customer/register', [CustomerAuthController::class, 'register'])
+        ->name('customer.register');
+});
+
+Route::post('/customer/logout', [CustomerAuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('customer.logout');
 
 
 /*

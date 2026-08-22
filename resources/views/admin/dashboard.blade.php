@@ -1,125 +1,46 @@
 @extends('admin.layouts.app')
 
 @section('title', 'Dashboard')
-
-@section('page-title', 'Dashboard User')
+@section('page-title', 'Dashboard')
 
 @section('content')
-
-    <!-- Cards -->
-    <section class="cards index-cards">
-
-        <div class="card earning index-card">
-
+    <section class="cards index-cards rating-summary-cards">
+        <div class="card index-card rating-total-card">
             <div class="top">
-                <span>Earning</span>
-                <i class="fa-solid fa-dollar-sign"></i>
+                <span>Total Reviews</span>
+                <i class="fa-solid fa-comments"></i>
             </div>
-
-            <h2>$628</h2>
-
+            <h2>{{ number_format($totalReviews) }}</h2>
         </div>
 
-        <div class="card index-card">
-
+        <div class="card index-card rating-average-card">
             <div class="top">
-                <span>Share</span>
-                <i class="fa-solid fa-share-nodes"></i>
-            </div>
-
-            <h2>2434</h2>
-
-        </div>
-
-        <div class="card index-card">
-
-            <div class="top">
-                <span>Likes</span>
-                <i class="fa-solid fa-thumbs-up"></i>
-            </div>
-
-            <h2>1259</h2>
-
-        </div>
-
-        <div class="card index-card">
-
-            <div class="top">
-                <span>Rating</span>
+                <span>Average Rating</span>
                 <i class="fa-solid fa-star"></i>
             </div>
-
-            <h2>8.5</h2>
-
+            <h2>{{ number_format($averageRating, 1) }}<small>/5</small></h2>
         </div>
-
     </section>
 
-    <!-- Chart Row -->
-    <section class="content index-content">
-
-        <div class="chart-box index-chart-box">
-
-            <canvas id="barChart"></canvas>
-
-        </div>
-
-        <div class="progress-box index-progress-box">
-
-            <div class="circle index-circle">
-
-                <svg>
-                    <circle cx="70" cy="70" r="55"></circle>
-                    <circle id="progress" cx="70" cy="70" r="55"></circle>
-                </svg>
-
-                <div class="number index-number">
-                    45%
-                </div>
-
+    <section class="rating-dashboard-charts">
+        <div class="chart-box index-chart-box rating-chart-card">
+            <div class="dashboard-chart-heading">
+                <h3>Rating Distribution</h3>
+                <p>All ratings from customer reviews</p>
             </div>
-
-            <button>
-                Check Now
-            </button>
-
+            <div class="dashboard-chart-canvas"><canvas id="barChart"></canvas></div>
         </div>
 
+        <div class="area-chart index-area-chart rating-chart-card">
+            <div class="dashboard-chart-heading">
+                <h3>Rating Trend</h3>
+                <p>Reviews and average rating during the last 6 months</p>
+            </div>
+            <div class="dashboard-chart-canvas"><canvas id="areaChart"></canvas></div>
+        </div>
     </section>
 
-    <!-- Bottom Section -->
-    <section class="bottom index-bottom">
-
-        <div class="area-chart index-area-chart">
-
-            <canvas id="areaChart"></canvas>
-
-        </div>
-
-        <div class="calendar index-calendar">
-
-            <h3 id="monthYear"></h3>
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Sun</th>
-                        <th>Mon</th>
-                        <th>Tue</th>
-                        <th>Wed</th>
-                        <th>Thu</th>
-                        <th>Fri</th>
-                        <th>Sat</th>
-                    </tr>
-                </thead>
-
-                <tbody id="calendarBody"></tbody>
-
-            </table>
-
-        </div>
-
-    </section>
-
+    <script>
+        window.dashboardRatingData = {{ Illuminate\Support\Js::from($dashboardRatingData) }};
+    </script>
 @endsection

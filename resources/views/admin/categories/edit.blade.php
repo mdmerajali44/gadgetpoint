@@ -160,7 +160,7 @@
                     <div style="margin-top: 10px;">
 
                         <img
-                            src="{{ asset('storage/' . $category->image) }}"
+                            src="{{ asset($category->image) }}"
                             alt="{{ $category->name }}"
                             id="currentCategoryImage"
                             style="

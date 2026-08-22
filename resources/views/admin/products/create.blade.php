@@ -542,9 +542,9 @@
                         <button
                             type="button"
                             class="specification-tab"
-                            data-target="electronicSpecifications"
+                            data-target="mobileSpecifications"
                         >
-                            Electronic Specific
+                            Mobile Specific
                         </button>
 
                         <button
@@ -687,70 +687,10 @@
                     </div>
 
                     <div
-                        id="electronicSpecifications"
+                        id="mobileSpecifications"
                         class="specification-content"
                     >
-
-                        <div class="product-form-grid">
-
-                            <div class="form-group">
-                                <label for="battery_capacity">
-                                    Battery Capacity
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="battery_capacity"
-                                    id="battery_capacity"
-                                    value="{{ old('battery_capacity') }}"
-                                    placeholder="e.g. 5000mAh"
-                                >
-                            </div>
-
-                            <div class="form-group">
-                                <label for="charging_time">
-                                    Charging Time
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="charging_time"
-                                    id="charging_time"
-                                    value="{{ old('charging_time') }}"
-                                    placeholder="e.g. 2 Hours"
-                                >
-                            </div>
-
-                            <div class="form-group">
-                                <label for="bluetooth_version">
-                                    Bluetooth Version
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="bluetooth_version"
-                                    id="bluetooth_version"
-                                    value="{{ old('bluetooth_version') }}"
-                                    placeholder="e.g. Bluetooth 5.3"
-                                >
-                            </div>
-
-                            <div class="form-group">
-                                <label for="power_source">
-                                    Power Source
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="power_source"
-                                    id="power_source"
-                                    value="{{ old('power_source') }}"
-                                    placeholder="e.g. Rechargeable Battery"
-                                >
-                            </div>
-
-                        </div>
-
+                        @include('admin.products.partials.mobile-specifications')
                     </div>
 
                     <div

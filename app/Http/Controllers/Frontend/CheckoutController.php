@@ -335,6 +335,12 @@ public function downloadPdf(string $orderNumber)
             ->where('order_number', $orderNumber)
             ->firstOrFail();
 
+        // DomPDF defaults to base_path('public'), but this cPanel deployment
+        // serves files from the sibling public_html directory.
+        config([
+            'dompdf.public_path' => public_path(),
+        ]);
+
         $pdf = Pdf::loadView(
             'checkout.invoice',
             compact('order')

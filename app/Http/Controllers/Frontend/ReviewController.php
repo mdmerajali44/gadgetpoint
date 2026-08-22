@@ -14,19 +14,7 @@ class ReviewController extends Controller
         Request $request,
         Product $product
     ): RedirectResponse {
-        $validated = $request->validate([
-            'customer_name' => [
-                'required',
-                'string',
-                'max:100',
-            ],
-
-            'customer_email' => [
-                'required',
-                'email',
-                'max:150',
-            ],
-
+        $rules = [
             'rating' => [
                 'required',
                 'integer',
@@ -39,13 +27,37 @@ class ReviewController extends Controller
                 'min:5',
                 'max:1000',
             ],
-        ]);
+        ];
+
+        if (! auth()->check()) {
+            $rules['customer_name'] = [
+                'required',
+                'string',
+                'max:100',
+            ];
+
+            $rules['customer_email'] = [
+                'required',
+                'email',
+                'max:150',
+            ];
+        }
+
+        $validated = $request->validate($rules);
+
+        $customerName = auth()->check()
+            ? auth()->user()->name
+            : $validated['customer_name'];
+
+        $customerEmail = auth()->check()
+            ? auth()->user()->email
+            : $validated['customer_email'];
 
         $reviewExists = Review::query()
             ->where('product_id', $product->id)
             ->where(
                 'customer_email',
-                $validated['customer_email']
+                $customerEmail
             )
             ->exists();
 
@@ -63,11 +75,9 @@ class ReviewController extends Controller
 
             'user_id' => auth()->id(),
 
-            'customer_name' =>
-                $validated['customer_name'],
+            'customer_name' => $customerName,
 
-            'customer_email' =>
-                $validated['customer_email'],
+            'customer_email' => $customerEmail,
 
             'rating' => $validated['rating'],
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Order Successful - ElectroShop')
+@section('title', 'Order Successful - GadgetPoint')
 
 @section('content')
 
